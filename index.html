@@ -6,7 +6,7 @@
     <title>Notestorm</title>
     <meta
       name="claude:search"
-      content="Landing page for Notestorm, an open-source, file-first notes app in development. Explains that notes are plain Markdown files in a folder, how sync works, planned pricing and a waitlist button. Minimal paper-themed page in whites and grays with dotted, lined and graph-paper backgrounds, Helvetica type, yellow sticky-note cards that animate in, and a light/dark toggle."
+      content="Landing page for Notestorm, an open-source, file-first notes app in development. Explains that notes are plain Markdown files in a folder, how sync works, planned pricing and a waitlist button. Minimal paper-themed page in whites and grays with dotted, lined and graph-paper backgrounds, Helvetica type, yellow sticky-note cards and waitlist buttons that animate, and a light/dark toggle."
     />
     <meta
       name="description"
@@ -34,8 +34,8 @@
         --rule: light-dark(#e6e8eb, #2f3135); /* ruled and graph lines */
         --dot: light-dark(#cfd2d6, #3e4146); /* dot grid */
         --edge: light-dark(#d9dbdf, #383a3f); /* borders */
-        --sticky: light-dark(#fff8c4, #3a3622); /* sticky-note yellow */
-        --sticky-edge: light-dark(#efe3a0, #4a4530); /* sticky-note lines */
+        --sticky: #fff8c4; /* sticky-note yellow, same in light and dark */
+        --sticky-edge: #efe3a0; /* sticky-note lines */
         --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
       }
       :root[data-theme="light"] { color-scheme: light; }
@@ -81,6 +81,12 @@
 
       /* ===== Sticky notes ===== */
       .note {
+        /* Inside a sticky note, always use dark text, even in dark mode */
+        --ink: #1f2124;
+        --soft: #5d6168;
+        --paper: #ffffff;
+        --bg: #fafaf8;
+        color: var(--ink);
         background: var(--sticky);
         border: 1px solid var(--sticky-edge);
         border-radius: 2px;
@@ -115,6 +121,26 @@
         transition: transform 0.2s ease, opacity 0.2s ease;
       }
       .btn:hover { transform: translateY(-2px); opacity: 0.9; }
+      .btn.waitlist {
+        background: var(--sticky);
+        color: #1f2124;
+        border-color: #e2d48a;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 8px 14px -10px rgba(0, 0, 0, 0.35);
+      }
+      .btn.waitlist:hover { opacity: 1; }
+      /* Pencil underline that draws itself when you hover a waitlist button */
+      .ul { position: relative; display: inline-flex; }
+      .ul svg { position: absolute; left: -3%; bottom: -0.3em; width: 106%; height: 0.4em; overflow: visible; pointer-events: none; }
+      .ul path {
+        fill: none;
+        stroke: #1f2124;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-dasharray: 320;
+        stroke-dashoffset: 320;
+        transition: stroke-dashoffset 0.45s ease-out;
+      }
+      .btn.waitlist:hover .ul path, .btn.waitlist:focus-visible .ul path { stroke-dashoffset: 0; }
       .btn.ghost { background: var(--paper); color: var(--ink); border-color: var(--edge); }
       a:focus-visible, button:focus-visible { outline: 3px solid var(--soft); outline-offset: 3px; }
 
@@ -134,7 +160,7 @@
       nav { display: flex; align-items: center; gap: 20px; margin-left: auto; }
       nav a { color: var(--soft); text-decoration: none; font-size: 16px; }
       nav a:hover { color: var(--ink); }
-      header .btn { min-height: 44px; padding: 0 18px; font-size: 16px; color: var(--paper); }
+      header .btn { min-height: 44px; padding: 0 18px; font-size: 16px; }
       @media (max-width: 640px) { nav a:not(.btn) { display: none; } }
       @media (max-width: 420px) {
         header .wrap { gap: 10px; }
@@ -188,7 +214,6 @@
       .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; margin-top: 40px; }
       .plan { padding: 0; display: flex; flex-direction: column; }
       .plan .top { padding: 20px 24px 14px; border-bottom: 2px solid var(--sticky-edge); }
-      .plan.best { border: 2px solid var(--ink); }
       .price { font-size: 36px; font-weight: 700; line-height: 1.1; margin-top: 4px; }
       .price small { font-size: 16px; font-weight: 400; color: var(--soft); }
       .plan ul {
@@ -349,7 +374,7 @@
               <div class="top"><h3>Self-hosted</h3><div class="price">Free</div></div>
               <ul><li>Desktop and web apps</li><li>Device-to-device sync</li><li>Your own server, no user limit</li></ul>
             </div>
-            <div class="note plan best reveal">
+            <div class="note plan reveal">
               <div class="top"><h3>Cloud Personal</h3><div class="price">$4.99 <small>/ month</small></div></div>
               <ul><li>Everything in Self-hosted</li><li>Hosted sync for your notes</li><li>No server to maintain</li></ul>
             </div>
@@ -389,7 +414,15 @@
         const CONTACT_EMAIL = "hello@notestorm.org";
 
         const mail = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Notestorm waitlist");
+        const squiggle =
+          '<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 60 2, 140 11, 200 5 S 280 4, 297 7" /></svg>';
         document.querySelectorAll(".waitlist").forEach((a) => {
+          // Wrap the button text so the pencil underline can sit under it
+          const ul = document.createElement("span");
+          ul.className = "ul";
+          ul.append(...a.childNodes);
+          ul.insertAdjacentHTML("beforeend", squiggle);
+          a.append(ul);
           a.href = WAITLIST_LINK || mail;
           if (WAITLIST_LINK) { a.target = "_blank"; a.rel = "noopener"; }
         });
