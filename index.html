@@ -6,7 +6,7 @@
     <title>Notestorm</title>
     <meta
       name="claude:search"
-      content="Landing page for Notestorm, an open-source, file-first notes app in development. Explains that notes are plain Markdown files in a folder, how sync works, planned pricing and a waitlist button. Minimal paper-themed page in whites and grays with dotted, lined and graph-paper backgrounds, Helvetica type, yellow sticky-note cards and waitlist buttons that animate, and a light/dark toggle."
+      content="Landing page for Notestorm, an open-source, file-first notes app in development. Explains that notes are plain Markdown files in a folder, how sync works, planned pricing and a waitlist button. Minimal paper-themed page in whites and grays with dotted, lined and graph-paper backgrounds, Helvetica type, yellow sticky-note cards and waitlist buttons that animate, and a light/dark toggle, and a torn scrap of graph paper with contact details."
     />
     <meta
       name="description"
@@ -466,9 +466,17 @@
       .cta {
         text-align: center;
       }
+      /* Waitlist note on the left, contact scrap on the right */
+      .cta .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(32px, 5vw, 64px);
+      }
       .cta .note {
-        max-width: 640px;
-        margin: 0 auto;
+        flex: 0 1 640px;
+        margin: 0;
         padding: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 48px);
         line-height: 32px;
         background-image: repeating-linear-gradient(
@@ -484,6 +492,62 @@
       }
       .cta .note .small {
         color: var(--soft);
+      }
+
+      /* ===== Contact: a torn scrap of graph paper, taped on ===== */
+      .scrap {
+        flex: 0 1 280px;
+        text-align: left;
+        filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.18));
+      }
+      .scrap .tilt {
+        position: relative;
+        transform: rotate(3deg);
+        transition: transform 0.25s ease;
+      }
+      .scrap:hover .tilt {
+        transform: rotate(1deg) translateY(-3px);
+      }
+      .scrap .paper {
+        /* Always light paper with dark text, even in dark mode */
+        background-color: #fdfcf7;
+        background-image:
+          linear-gradient(#e9e9e4 1px, transparent 1px),
+          linear-gradient(90deg, #e9e9e4 1px, transparent 1px);
+        background-size: 18px 18px;
+        color: #1f2124;
+        padding: 40px 26px 34px;
+        /* Ragged, torn top and bottom edges */
+        clip-path: polygon(
+          0% 3%, 6% 1%, 11% 4%, 17% 0%, 24% 3%, 30% 1%, 37% 4%, 44% 1%, 50% 3%, 57% 0%, 63% 3%, 70% 1%,
+          76% 4%, 83% 1%, 89% 3%, 95% 0%, 100% 3%,
+          100% 97%, 94% 99%, 88% 96%, 81% 100%, 75% 97%, 68% 99%, 62% 96%, 55% 100%, 49% 97%, 42% 99%,
+          36% 96%, 29% 100%, 23% 97%, 16% 99%, 10% 96%, 4% 100%, 0% 97%
+        );
+      }
+      .scrap h3 {
+        margin-bottom: 0.4em;
+      }
+      .scrap p {
+        font-size: 16px;
+        color: #3d4046;
+        margin: 0;
+      }
+      .scrap a {
+        color: #1f2124;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+      .scrap .tape {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        width: 92px;
+        height: 26px;
+        transform: translateX(-50%) rotate(-4deg);
+        background: rgba(222, 222, 214, 0.75);
+        border-left: 1px dashed rgba(0, 0, 0, 0.08);
+        border-right: 1px dashed rgba(0, 0, 0, 0.08);
       }
 
       footer {
@@ -615,6 +679,7 @@
           <a href="#files">Files</a>
           <a href="#sync">Sync</a>
           <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
           <a class="btn waitlist" href="#"
             >Join<span class="long">&nbsp;the waitlist</span></a
           >
@@ -817,6 +882,18 @@
             <a class="btn waitlist" href="#">Join the waitlist</a>
             <p class="small">Or email <a id="mailText" href="#"></a></p>
           </div>
+          <div class="scrap reveal" id="contact">
+            <div class="tilt">
+              <div class="paper">
+                <h3>Questions?</h3>
+                <p>
+                  Have any questions or want to get in touch? Email me at
+                  <a href="mailto:athindra@notestorm.org">athindra@notestorm.org</a>
+                </p>
+              </div>
+              <span class="tape" aria-hidden="true"></span>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -829,7 +906,8 @@
         >
         <span
           ><a href="#files">Files</a> &middot; <a href="#sync">Sync</a> &middot;
-          <a href="#pricing">Pricing</a></span
+          <a href="#pricing">Pricing</a> &middot;
+          <a href="#contact">Contact</a></span
         >
       </div>
     </footer>
@@ -840,7 +918,7 @@
            WAITLIST_LINK: paste the link to your sign-up form here (for example a Google Form).
            Leave it empty ("") and the buttons open an email to CONTACT_EMAIL instead. */
         const WAITLIST_LINK = "";
-        const CONTACT_EMAIL = "hello@notestorm.org";
+        const CONTACT_EMAIL = "athindra@notestorm.org";
 
         const mail =
           "mailto:" +
