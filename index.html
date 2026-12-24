@@ -6,19 +6,13 @@
     <title>Notestorm</title>
     <meta
       name="claude:search"
-      content="Landing page for Notestorm, an open-source, file-first notes app in development. Explains that notes are plain Markdown files in a folder, how sync works (peer to peer, self-hosted or cloud), licensing, planned pricing and a waitlist button. Minimal paper-themed page in whites and grays, with dotted, lined and graph-paper backgrounds, a cloud-and-pencil logo, and a mock app window with a folder tree, a note and a link graph."
+      content="Landing page for Notestorm, an open-source, file-first notes app in development. Explains that notes are plain Markdown files in a folder, how sync works (peer to peer, self-hosted or cloud), licensing, planned pricing and a waitlist button. Minimal paper-themed page in whites and grays, with dotted, lined and graph-paper backgrounds, a cloud-and-pencil logo, Helvetica type, faint yellow sticky-note cards, and a mock app window with a folder tree, a note and a link graph."
     />
     <meta
       name="description"
       content="Notestorm is an open-source notes app where every note is a plain Markdown file you own. Sync peer to peer, through your own server, or through Notestorm Cloud."
     />
     <link rel="icon" href="assets/logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap"
-      rel="stylesheet"
-    />
     <style>
       /* ===== Colours: paper whites and pencil grays. Change these to restyle the whole page ===== */
       :root {
@@ -31,6 +25,8 @@
         --dot: light-dark(#cfd2d6, #3e4146); /* dot grid */
         --edge: light-dark(#d9dbdf, #383a3f); /* card borders */
         --fill: light-dark(#eceef0, #2c2e32); /* light gray fills */
+        --sticky: light-dark(#fff8c4, #3a3622); /* sticky-note yellow */
+        --sticky-edge: light-dark(#efe3a0, #4a4530); /* sticky-note edge */
       }
       :root[data-theme="light"] {
         color-scheme: light;
@@ -56,9 +52,10 @@
         background: var(--bg);
         color: var(--ink);
         font:
-          17px/1.6 Literata,
-          Georgia,
-          serif;
+          17px/1.6 "Helvetica Neue",
+          Helvetica,
+          Arial,
+          sans-serif;
         overflow-x: clip;
       }
       a {
@@ -145,9 +142,10 @@
         background: var(--ink);
         color: var(--paper);
         font:
-          600 17px Literata,
-          Georgia,
-          serif;
+          600 17px "Helvetica Neue",
+          Helvetica,
+          Arial,
+          sans-serif;
         text-decoration: none;
         border: 1.5px solid var(--ink);
       }
@@ -335,9 +333,10 @@
       .note h4 {
         margin: 0;
         font:
-          600 18px/32px Literata,
-          Georgia,
-          serif;
+          600 18px/32px "Helvetica Neue",
+          Helvetica,
+          Arial,
+          sans-serif;
       }
       .note p {
         font-size: 13.5px;
@@ -589,6 +588,30 @@
         header .long {
           display: none;
         }
+      }
+      /* Sticky notes: feature, sync, pricing and sign-up boxes */
+      .grid .sheet,
+      .flow .sheet,
+      .plan,
+      .cta .sheet {
+        background-color: var(--sticky);
+        border-color: var(--sticky-edge);
+        border-radius: 2px;
+        box-shadow:
+          0 1px 1px rgba(0, 0, 0, 0.06),
+          0 14px 24px -18px rgba(0, 0, 0, 0.35);
+      }
+      .plan .top {
+        border-bottom-color: var(--sticky-edge);
+      }
+      .plan.hl {
+        border-color: var(--ink);
+      }
+      .cta .sheet.lined {
+        background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--sticky-edge) 31px 32px);
+      }
+      .plan .body {
+        background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--sticky-edge) 31px 32px);
       }
       /* Light / dark toggle */
       .theme {
